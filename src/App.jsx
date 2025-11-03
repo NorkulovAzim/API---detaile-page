@@ -1,29 +1,21 @@
-import { useEffect, useState } from "react";
+import React from "react";
+import { Routes, Route } from "react-router-dom";
+import Header from "./components/Header";
+import Food from "./pages/Food";
+import Comments from "./pages/Comments";
+import Detail from "./components/Detail";
 
-import "./App.css";
-import axios from "axios";
-
-function App() {
-  const [datas, SetDatas] = useState([]);
-
-  useEffect(() => {
-    axios
-      .get("https://dummyjson.com/recipes")
-      .then((res) => SetDatas(res.data.recipes))
-      .catch((err) => console.log(err));
-  }, []);
+const App = () => {
   return (
     <>
-      <div className="recipe-app">
-        {datas.map((item, index) => (
-          <div className="recipe-card" key={index}>
-            <img src={item.image} alt={item.name} className="recipe-image" />
-            <h2 className="recipe-title">{item.name}</h2>
-          </div>
-        ))}
-      </div>
+      <Header />
+      <Routes>
+        <Route path="/" element={<Food />} />
+        <Route path="/comments" element={<Comments />} />
+        <Route path="/detail/:id" element={<Detail />} />
+      </Routes>
     </>
   );
-}
+};
 
 export default App;
